@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raj Kumar — ServiceNow Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --ink: #0D0D0D;
+    --rust: #C4422A;
+    --sand: #D9C9B0;
+    --muted: #8A7F72;
+    --white: #FAFAF8;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.4rem 3rem;
+    mix-blend-mode: multiply;
+  }
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--rust); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 8rem 3rem 5rem 3rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 2rem;
+    height: 1px;
+    background: var(--rust);
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(4rem, 7vw, 7.5rem);
+    font-weight: 900;
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 2.5rem;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--rust);
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 28ch;
+    margin-bottom: 3rem;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: var(--ink);
+    color: var(--cream);
+    text-decoration: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 1rem 2rem;
+    transition: background 0.25s, transform 0.25s;
+    width: fit-content;
+  }
+  .hero-cta:hover { background: var(--rust); transform: translateX(4px); }
+  .hero-cta svg { transition: transform 0.25s; }
+  .hero-cta:hover svg { transform: translateX(4px); }
+
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* Big decorative R */
+  .hero-bg-letter {
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: 55vw;
+    font-weight: 900;
+    color: rgba(13,13,13,0.04);
+    line-height: 1;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+  }
+
+  .hero-card {
+    position: relative;
+    z-index: 2;
+    background: var(--ink);
+    color: var(--white);
+    padding: 4rem 3rem;
+    width: 75%;
+    transform: translateY(3rem) rotate(1.5deg);
+    transition: transform 0.4s ease;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.18);
+  }
+  .hero-card:hover { transform: translateY(2rem) rotate(0deg); }
+
+  .hero-card-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 1.8rem;
+  }
+  .hero-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 2rem;
+  }
+  .hero-card-items {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding-top: 1.5rem;
+  }
+  .hero-card-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.05em;
+  }
+  .hero-card-item span:last-child { color: var(--sand); }
+
+  /* Overlap badge */
+  .overlap-badge {
+    position: absolute;
+    bottom: -1.5rem;
+    right: -1.5rem;
+    width: 6rem;
+    height: 6rem;
+    background: var(--rust);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--white);
+    line-height: 1.4;
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-section {
+    background: var(--ink);
+    overflow: hidden;
+    padding: 1.2rem 0;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 3rem;
+    animation: marquee 22s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.35);
+    flex-shrink: 0;
+  }
+  .marquee-dot {
+    color: var(--rust);
+    font-style: normal;
+    margin: 0 0.5rem;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ── SECTION WRAPPER ── */
+  section { padding: 7rem 3rem; }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rust);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 3.5rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 4rem;
+    height: 1px;
+    background: var(--rust);
+  }
+
+  /* ── EXPERIENCE ── */
+  .experience-section { background: var(--white); }
+
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 5rem;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+  .exp-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .exp-title em { font-style: italic; color: var(--rust); }
+
+  .exp-intro {
+    max-width: 32ch;
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: var(--muted);
+    padding-top: 1rem;
+  }
+
+  .exp-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 14rem 1fr auto;
+    gap: 2rem;
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--sand);
+    align-items: start;
+    position: relative;
+    transition: background 0.2s;
+    cursor: default;
+  }
+  .exp-item:last-child { border-bottom: 1px solid var(--sand); }
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: -3rem; right: -3rem;
+    top: 0; bottom: 0;
+    background: transparent;
+    transition: background 0.2s;
+    z-index: 0;
+  }
+  .exp-item:hover::before { background: rgba(196,66,42,0.04); }
+
+  .exp-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    padding-top: 0.25rem;
+    position: relative;
+    z-index: 1;
+  }
+  .exp-body { position: relative; z-index: 1; }
+  .exp-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+  }
+  .exp-company {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: var(--rust);
+    text-transform: uppercase;
+    margin-bottom: 0.9rem;
+  }
+  .exp-location {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .exp-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--rust);
+    border-radius: 50%;
+    margin-top: 0.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── SKILLS ── */
+  .skills-section {
+    background: var(--ink);
+    color: var(--white);
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 0;
+  }
+
+  .skill-card {
+    background: rgba(255,255,255,0.03);
+    padding: 3rem 2.5rem;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: background 0.25s, border-color 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--rust);
+    transition: width 0.35s ease;
+  }
+  .skill-card:hover::before { width: 100%; }
+  .skill-card:hover { background: rgba(255,255,255,0.06); border-color: rgba(196,66,42,0.3); }
+
+  .skill-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+  }
+  .skill-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--white);
+  }
+  .skill-card p {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.45);
+  }
+
+  .skills-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+  .skills-big-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .skills-big-title em { font-style: italic; color: var(--rust); }
+
+  /* ── CERTS ── */
+  .certs-section { background: var(--cream); }
+
+  .certs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+
+  .cert-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.2rem;
+    padding: 2rem;
+    border: 1px solid var(--sand);
+    background: var(--white);
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+  .cert-item:hover {
+    border-color: var(--rust);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(196,66,42,0.1);
+  }
+  .cert-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--rust);
+    line-height: 1;
+    flex-shrink: 0;
+    opacity: 0.3;
+  }
+  .cert-text h4 {
+    font-size: 0.92rem;
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+    line-height: 1.4;
+  }
+  .cert-text p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .certs-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .certs-left h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 4vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .certs-left h2 em { font-style: italic; color: var(--rust); }
+  .certs-left p {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: var(--muted);
+    max-width: 28ch;
+  }
+
+  /* ── EDUCATION ── */
+  .education-section {
+    background: var(--sand);
+  }
+
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-top: 2rem;
+  }
+
+  .edu-card {
+    padding: 3rem;
+    background: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  .edu-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--rust);
+  }
+  .edu-degree {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 1rem;
+  }
+  .edu-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.8rem;
+  }
+  .edu-card p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    background: var(--ink);
+    color: var(--white);
+    text-align: center;
+    padding: 8rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-bg-text {
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: 22vw;
+    font-weight: 900;
+    color: rgba(255,255,255,0.03);
+    bottom: -4vw;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+  }
+  .contact-section .section-label { justify-content: center; }
+  .contact-section .section-label::after { display: none; }
+  .contact-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 6rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .contact-title em { font-style: italic; color: var(--rust); }
+  .contact-sub {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 3.5rem;
+    line-height: 1.6;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    position: relative;
+    z-index: 2;
+  }
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.9rem 2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+  .contact-link.primary {
+    background: var(--rust);
+    color: var(--white);
+  }
+  .contact-link.primary:hover { background: #a83520; transform: translateY(-2px); }
+  .contact-link.secondary {
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.7);
+  }
+  .contact-link.secondary:hover {
+    border-color: rgba(255,255,255,0.5);
+    color: var(--white);
+    transform: translateY(-2px);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 1.5rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.25);
+  }
+
+  /* ── FADE IN ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-right { display: none; }
+    .hero-left { padding: 9rem 2rem 4rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .exp-date { order: -1; }
+    .exp-dot { display: none; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .certs-layout { grid-template-columns: 1fr; gap: 3rem; }
+    .certs-grid { grid-template-columns: 1fr; }
+    .edu-grid { grid-template-columns: 1fr; }
+    nav { padding: 1.2rem 2rem; }
+    .nav-links { gap: 1.5rem; }
+    section { padding: 5rem 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Raj Kumar</div>
+  <ul class="nav-links">
+    <li><a href="#experience">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding:0">
+  <div class="hero-left">
+    <div class="hero-tag">ServiceNow Engineer &amp; DevOps</div>
+    <h1 class="hero-name">Raj<br><em>Kumar</em></h1>
+    <p class="hero-desc">
+      ITSM Developer crafting enterprise-grade ServiceNow solutions. 
+      5+ years building scalable platforms that move healthcare and tech forward.
+    </p>
+    <a href="#contact" class="hero-cta">
+      Let's Connect
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-bg-letter">R</div>
+    <div class="hero-card">
+      <div class="hero-card-title">Current Position</div>
+      <h3>ServiceNow ITSM Developer at AdventHealth</h3>
+      <div class="hero-card-items">
+        <div class="hero-card-item"><span>Location</span><span>Tampa, FL</span></div>
+        <div class="hero-card-item"><span>Since</span><span>May 2025</span></div>
+        <div class="hero-card-item"><span>Domain</span><span>Healthcare IT</span></div>
+        <div class="hero-card-item"><span>Education</span><span>M.S. — Saint Louis Univ.</span></div>
+      </div>
+      <div class="overlap-badge">Open<br>to<br>Work</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">ServiceNow <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">ITSM <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">CI/CD <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">DevOps <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Flow Designer <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">REST API <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Scoped Apps <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">ITIL 4 <span class="marquee-dot">·</span></span>
+    <!-- duplicate for infinite loop -->
+    <span class="marquee-item">ServiceNow <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">ITSM <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">CI/CD <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">DevOps <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Flow Designer <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">REST API <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Scoped Apps <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">ITIL 4 <span class="marquee-dot">·</span></span>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="experience-section">
+  <div class="section-label">Experience</div>
+
+  <div class="exp-header">
+    <h2 class="exp-title">Where I've<br><em>Delivered</em></h2>
+    <p class="exp-intro">Over five years of hands-on ServiceNow engineering across healthcare, technology services, and IT consulting.</p>
+  </div>
+
+  <div class="exp-list">
+    <div class="exp-item fade-in">
+      <div class="exp-date">May 2025 — Present<br>Tampa, FL</div>
+      <div class="exp-body">
+        <div class="exp-company">AdventHealth</div>
+        <div class="exp-role">ServiceNow ITSM Developer</div>
+        <div class="exp-location">Leading ITSM platform development for one of the largest healthcare systems in the US — building incident, change, and request workflows that keep critical operations running.</div>
+      </div>
+      <div class="exp-dot"></div>
+    </div>
+
+    <div class="exp-item fade-in">
+      <div class="exp-date">Mar 2024 — 2025<br>United States</div>
+      <div class="exp-body">
+        <div class="exp-company">Saint Louis University</div>
+        <div class="exp-role">Classroom Manager</div>
+        <div class="exp-location">Supported academic operations while pursuing graduate studies, bridging technology and education in a university environment.</div>
+      </div>
+      <div class="exp-dot"></div>
+    </div>
+
+    <div class="exp-item fade-in">
+      <div class="exp-date">Jun 2021 — Apr 2023<br>India</div>
+      <div class="exp-body">
+        <div class="exp-company">Rainsoftglobal Technology Services</div>
+        <div class="exp-role">ServiceNow Developer / Administrator</div>
+        <div class="exp-location">Full-cycle development and administration — from platform configuration and custom application builds to integrations and user adoption initiatives across multiple client engagements.</div>
+      </div>
+      <div class="exp-dot"></div>
+    </div>
+
+    <div class="exp-item fade-in">
+      <div class="exp-date">May 2019 — May 2021<br>India</div>
+      <div class="exp-body">
+        <div class="exp-company">ANT IT Services</div>
+        <div class="exp-role">ServiceNow Developer</div>
+        <div class="exp-location">Started the ServiceNow journey here — implementing ITSM modules, writing Business Rules, Client Scripts, and delivering end-to-end solutions for enterprise clients.</div>
+      </div>
+      <div class="exp-dot"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="skills-section">
+  <div class="section-label" style="color:var(--rust)">Core Expertise</div>
+
+  <div class="skills-header-row">
+    <h2 class="skills-big-title">Built to<br><em>Build</em></h2>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skill-card fade-in">
+      <div class="skill-icon">⚙️</div>
+      <h3>ServiceNow Platform</h3>
+      <p>ITSM, ITOM, Flow Designer, Business Rules, Client Scripts, Scoped Apps, ACLs, Service Catalog, UI Policies — full-stack platform expertise.</p>
+    </div>
+
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🔄</div>
+      <h3>CI/CD & DevOps</h3>
+      <p>Continuous integration and delivery pipelines, automated testing, deployment strategies, and DevOps culture applied to enterprise platforms.</p>
+    </div>
+
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🔗</div>
+      <h3>Integrations & APIs</h3>
+      <p>REST/SOAP web services, Integration Hub, MID Server configuration, and connecting ServiceNow to third-party enterprise systems.</p>
+    </div>
+
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🏗️</div>
+      <h3>Platform Administration</h3>
+      <p>Instance management, update sets, performance analytics, user roles, groups, and platform governance for enterprise-scale deployments.</p>
+    </div>
+
+    <div class="skill-card fade-in">
+      <div class="skill-icon">📊</div>
+      <h3>ITIL Frameworks</h3>
+      <p>ITIL 4-aligned processes: Incident, Problem, Change, Request, and Knowledge Management — translating theory into working platform solutions.</p>
+    </div>
+
+    <div class="skill-card fade-in">
+      <div class="skill-icon">💡</div>
+      <h3>Web Technologies</h3>
+      <p>HTML, CSS, JavaScript, Oracle Autonomous Database, and front-end fundamentals that power custom ServiceNow UI and portal experiences.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" class="certs-section">
+  <div class="section-label">Certifications</div>
+
+  <div class="certs-layout">
+    <div class="certs-left fade-in">
+      <h2>Always<br><em>Learning</em></h2>
+      <p>A commitment to continuous learning — from ITIL frameworks to cloud databases to AI fundamentals.</p>
+    </div>
+
+    <div class="certs-grid">
+      <div class="cert-item fade-in">
+        <div class="cert-num">01</div>
+        <div class="cert-text">
+          <h4>ITIL 4 Exam Preparation</h4>
+          <p>IT Service Management</p>
+        </div>
+      </div>
+
+      <div class="cert-item fade-in">
+        <div class="cert-num">02</div>
+        <div class="cert-text">
+          <h4>Oracle Autonomous Database</h4>
+          <p>Cloud &amp; Database</p>
+        </div>
+      </div>
+
+      <div class="cert-item fade-in">
+        <div class="cert-num">03</div>
+        <div class="cert-text">
+          <h4>HTML Essential Training</h4>
+          <p>Web Development</p>
+        </div>
+      </div>
+
+      <div class="cert-item fade-in">
+        <div class="cert-num">04</div>
+        <div class="cert-text">
+          <h4>Elements of AI</h4>
+          <p>Artificial Intelligence</p>
+        </div>
+      </div>
+
+      <div class="cert-item fade-in">
+        <div class="cert-num">05</div>
+        <div class="cert-text">
+          <h4>CSS Essential Training</h4>
+          <p>Web Development</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="education-section">
+  <div class="section-label">Education</div>
+  <div class="edu-grid">
+    <div class="edu-card fade-in">
+      <div class="edu-degree">Graduate · Master of Science</div>
+      <h3>Saint Louis University</h3>
+      <p>United States — where academic rigor meets real-world application, bridging technology and enterprise practice.</p>
+    </div>
+
+    <div class="edu-card fade-in">
+      <div class="edu-degree">Undergraduate · B.Tech</div>
+      <h3>Jawaharlal Nehru Technological University</h3>
+      <p>Electronics &amp; Communications Engineering — the technical foundation underpinning every platform built and every system integrated.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="contact-bg-text">Connect</div>
+  <div class="section-label" style="justify-content:center; color:var(--rust)">
+    Get In Touch
+  </div>
+  <h2 class="contact-title">Let's Build<br><em>Something</em></h2>
+  <p class="contact-sub">
+    Open to ServiceNow roles, ITSM consulting, and collaborative projects.<br>
+    Based in the US — let's talk.
+  </p>
+
+  <div class="contact-links">
+    <a href="mailto:rajkumar.ae.servicenow@gmail.com" class="contact-link primary">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <rect x="1" y="3" width="12" height="8" rx="1" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M1 4l6 4 6-4" stroke="currentColor" stroke-width="1.2"/>
+      </svg>
+      Send Email
+    </a>
+    <a href="https://www.linkedin.com/in/aerajkumar" target="_blank" class="contact-link secondary">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <rect x="1" y="1" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M4 6v4M4 4v.5M7 10V7.5a1.5 1.5 0 013 0V10M7 6v4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      LinkedIn
+    </a>
+    <a href="tel:3148848377" class="contact-link secondary">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <path d="M3 2h2.5l1 3L5 6.5c.8 1.6 2 2.8 3.5 3.5L10 8.5l3 1V12a1 1 0 01-1 1C5.5 13 1 8.5 1 3a1 1 0 011-1z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      +1 (314) 884-8377
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Raj Kumar · ServiceNow Developer</p>
+  <p>Tampa, FL · United States</p>
+</footer>
+
+<script>
+  // Intersection Observer for fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
